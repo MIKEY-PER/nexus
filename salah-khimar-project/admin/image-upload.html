@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ছবি আপলোড - সালাহ খিমার অ্যাডমিন</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/admin-style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="header-content">
+                <h1><i class="fas fa-images"></i> ছবি আপলোড</h1>
+                <nav class="admin-nav">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-list"></i> অর্ডার তালিকা
+                    </a>
+                    <a href="image-upload.html" class="nav-link active">
+                        <i class="fas fa-images"></i> ছবি আপলোড
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div class="upload-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cloud-upload-alt"></i> ওয়েবসাইটের ছবি পরিবর্তন করুন</h2>
+                    <p>শুধুমাত্র JPG এবং PNG ফরম্যাটের ছবি আপলোড করা যাবে (সর্বোচ্চ ২ MB)</p>
+                </div>
+
+                <div class="image-grid">
+                    <!-- Main Product Image -->
+                    <div class="image-card">
+                        <div class="image-preview">
+                            <img id="preview-main-product-image" src="../assets/images/product1.jpg" alt="মূল পণ্যের ছবি">
+                            <div class="image-overlay">
+                                <button class="change-btn" data-target="main-product-image">
+                                    <i class="fas fa-camera"></i> পরিবর্তন
+                                </button>
+                            </div>
+                        </div>
+                        <h3>মূল পণ্যের ছবি</h3>
+                        <p>হোমপেজের প্রধান ছবি</p>
+                    </div>
+
+                    <!-- Gallery Image 1 -->
+                    <div class="image-card">
+                        <div class="image-preview">
+                            <img id="preview-gallery-image-1" src="../assets/images/product2.jpg" alt="গ্যালারি ছবি ১">
+                            <div class="image-overlay">
+                                <button class="change-btn" data-target="gallery-image-1">
+                                    <i class="fas fa-camera"></i> পরিবর্তন
+                                </button>
+                            </div>
+                        </div>
+                        <h3>গ্যালারি ছবি ১</h3>
+                        <p>পণ্য গ্যালারির প্রথম ছবি</p>
+                    </div>
+
+                    <!-- Gallery Image 2 -->
+                    <div class="image-card">
+                        <div class="image-preview">
+                            <img id="preview-gallery-image-2" src="../assets/images/product3.jpg" alt="গ্যালারি ছবি ২">
+                            <div class="image-overlay">
+                                <button class="change-btn" data-target="gallery-image-2">
+                                    <i class="fas fa-camera"></i> পরিবর্তন
+                                </button>
+                            </div>
+                        </div>
+                        <h3>গ্যালারি ছবি ২</h3>
+                        <p>পণ্য গ্যালারির দ্বিতীয় ছবি</p>
+                    </div>
+
+                    <!-- Gallery Image 3 -->
+                    <div class="image-card">
+                        <div class="image-preview">
+                            <img id="preview-gallery-image-3" src="../assets/images/product4.jpg" alt="গ্যালারি ছবি ৩">
+                            <div class="image-overlay">
+                                <button class="change-btn" data-target="gallery-image-3">
+                                    <i class="fas fa-camera"></i> পরিবর্তন
+                                </button>
+                            </div>
+                        </div>
+                        <h3>গ্যালারি ছবি ৩</h3>
+                        <p>পণ্য গ্যালারির তৃতীয় ছবি</p>
+                    </div>
+
+                    <!-- Benefits Image -->
+                    <div class="image-card">
+                        <div class="image-preview">
+                            <img id="preview-benefits-image" src="../assets/images/benefits.jpg" alt="সুবিধার ছবি">
+                            <div class="image-overlay">
+                                <button class="change-btn" data-target="benefits-image">
+                                    <i class="fas fa-camera"></i> পরিবর্তন
+                                </button>
+                            </div>
+                        </div>
+                        <h3>সুবিধার ছবি</h3>
+                        <p>পণ্যের সুবিধা দেখানোর ছবি</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Form -->
+            <div class="upload-form-container" id="upload-form-container" style="display: none;">
+                <div class="upload-form">
+                    <div class="form-header">
+                        <h3 id="upload-title">ছবি আপলোড করুন</h3>
+                        <button id="close-upload-form" class="close-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <form id="image-upload-form" enctype="multipart/form-data">
+                        <input type="hidden" id="image-target" name="image_target">
+                        <div class="file-input-container">
+                            <input type="file" id="image-file" name="image_file" accept=".jpg,.jpeg,.png" required>
+                            <label for="image-file" class="file-input-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>ছবি নির্বাচন করুন</span>
+                            </label>
+                        </div>
+                        <div class="upload-preview" id="upload-preview" style="display: none;">
+                            <img id="preview-image" src="/placeholder.svg" alt="প্রিভিউ">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-upload"></i> আপলোড করুন
+                            </button>
+                            <button type="button" id="cancel-upload" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> বাতিল
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Alert Container -->
+            <div id="alert-container"></div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadFormContainer = document.getElementById('upload-form-container');
+            const uploadForm = document.getElementById('image-upload-form');
+            const imageFile = document.getElementById('image-file');
+            const previewImage = document.getElementById('preview-image');
+            const uploadPreview = document.getElementById('upload-preview');
+            const alertContainer = document.getElementById('alert-container');
+            const imageTarget = document.getElementById('image-target');
+            const uploadTitle = document.getElementById('upload-title');
+
+            // Show alert function
+            function showAlert(message, type = 'success') {
+                alertContainer.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+                setTimeout(() => {
+                    alertContainer.innerHTML = '';
+                }, 5000);
+            }
+
+            // Handle change button clicks
+            document.querySelectorAll('.change-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const target = this.dataset.target;
+                    imageTarget.value = target;
+                    uploadTitle.textContent = `${this.closest('.image-card').querySelector('h3').textContent} পরিবর্তন করুন`;
+                    uploadFormContainer.style.display = 'flex';
+                });
+            });
+
+            // Close upload form
+            document.getElementById('close-upload-form').addEventListener('click', function() {
+                uploadFormContainer.style.display = 'none';
+                uploadForm.reset();
+                uploadPreview.style.display = 'none';
+            });
+
+            document.getElementById('cancel-upload').addEventListener('click', function() {
+                uploadFormContainer.style.display = 'none';
+                uploadForm.reset();
+                uploadPreview.style.display = 'none';
+            });
+
+            // File input change handler
+            imageFile.addEventListener('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    // Validate file type
+                    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+                    if (!allowedTypes.includes(file.type)) {
+                        showAlert('শুধুমাত্র JPG এবং PNG ফরম্যাটের ছবি আপলোড করা যাবে।', 'error');
+                        this.value = '';
+                        return;
+                    }
+
+                    // Validate file size (2MB)
+                    if (file.size > 2 * 1024 * 1024) {
+                        showAlert('ছবির সাইজ ২ MB এর বেশি হতে পারবে না।', 'error');
+                        this.value = '';
+                        return;
+                    }
+
+                    // Show preview
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImage.src = e.target.result;
+                        uploadPreview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Form submission
+            uploadForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> আপলোড হচ্ছে...';
+                submitBtn.disabled = true;
+
+                const formData = new FormData(this);
+
+                try {
+                    const response = await fetch('../backend/upload-image.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        showAlert('ছবি সফলভাবে আপলোড হয়েছে!', 'success');
+                        
+                        // Update preview
+                        const targetPreview = document.getElementById(`preview-${imageTarget.value}`);
+                        if (targetPreview) {
+                            targetPreview.src = `../assets/images/${result.filename}?t=${Date.now()}`;
+                        }
+
+                        // Close form
+                        uploadFormContainer.style.display = 'none';
+                        this.reset();
+                        uploadPreview.style.display = 'none';
+                    } else {
+                        showAlert(result.message || 'ছবি আপলোডে সমস্যা হয়েছে।', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    showAlert('নেটওয়ার্ক সমস্যা। আবার চেষ্টা করুন।', 'error');
+                } finally {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+
+            // Load current images
+            loadCurrentImages();
+        });
+
+        async function loadCurrentImages() {
+            try {
+                const response = await fetch('../backend/get-images.php');
+                const result = await response.json();
+                
+                if (result.success && result.data.length > 0) {
+                    result.data.forEach(img => {
+                        const preview = document.getElementById(`preview-${img.element_id}`);
+                        if (preview) {
+                            preview.src = `../assets/images/${img.image_name}?t=${Date.now()}`;
+                        }
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading images:', error);
+            }
+        }
+    </script>
+</body>
+</html>
